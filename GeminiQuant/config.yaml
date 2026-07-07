@@ -1,0 +1,51 @@
+# ==========================================
+# MiniQMT 客户端连接配置
+# ==========================================
+qmt:
+  account_path: "D:/GJ_QMT_SIM/userdata_mini" 
+  account_id: "39135479"              
+
+# ==========================================
+# 策略矩阵配置 (支持无限扩展)
+# ==========================================
+strategies:
+  # --- 策略 A：强势首阴回踩 ---
+  - name: "Wave_Alpha_01"               
+    type: "pullback"
+    trade:
+      max_position_count: 5               # 最大持仓数
+      single_stock_limit: 20000           # 单只投入额
+      stop_loss_pct: 0.08                 # 固定止损 8%
+      tp_trigger_pct: 0.10                # 移动止盈激活 10%
+      pullback_pct: 0.01                  # 移动止盈回落 1%
+      max_hold_days: 5                    # 最大持仓天数
+      force_exit_enabled: true          # 开启最大持仓天数
+    factors:
+      filter_st: true                     # 过滤st股
+      filter_kc: true                    # 过滤科创板
+      filter_bj: true                    # 过滤北交所
+      min_amount: 200000000               # 流动性过滤：最近 5 天的平均日成交额低于 2 亿元的个股
+      max_pool_size: 20                   # 将策略选出的个股打分排序后取前20存入数据库，后续盘中对这20只个股进行监控
+
+  # --- 策略 B：倍量盘中突破 ---
+  - name: "Volume_Breakout_02"               
+    type: "intraday_volume"
+    trade:
+      max_position_count: 5               # 策略B独立的5个名额
+      single_stock_limit: 20000           
+      stop_loss_pct: 0.08                 # 完全遵守你的要求
+      tp_trigger_pct: 0.10                
+      pullback_pct: 0.01                  
+      max_hold_days: 5                    
+      force_exit_enabled: true
+    factors:
+      filter_st: true                     
+      filter_kc: true                     
+      filter_bj: true                     
+      max_pool_size: 20                   
+
+# ==========================================
+# 数据库与存储配置
+# ==========================================
+db:
+  path: "data/quant_system.db"

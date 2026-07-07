@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="GeminiQuant/GeminiQuant.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="4e9ca81a-6e74-4e77-a1e8-8681a2a11589">
+    <Build Project="false" />
+  </Project>
+  <Project Path="PythonApplication1/PythonApplication1.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="1d738e18-f40f-4cda-a1ed-9a9d7c2df2d7">
+    <Build Project="false" />
+  </Project>
+  <Project Path="TDXQuant/TDXQuant.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="d11d7ca8-f252-4f9b-be2a-e228546ea06e">
+    <Build Project="false" />
+  </Project>
+</Solution>
